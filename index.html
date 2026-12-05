@@ -162,6 +162,15 @@ footer{background:#030406;border-top:1px solid var(--border);padding:36px 20px;t
 #pedal-panel button{padding:8px 12px;margin:0 6px 6px 0;background:#121824;color:#fff;border:1px solid #2d3748;border-radius:4px;cursor:pointer;font:600 13px Rajdhani,sans-serif}
 .meter{height:8px;background:#0d1117;border-radius:4px;margin:4px 0 10px;overflow:hidden}.meter>div{height:100%;width:0}
 
+.res-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:20px}
+.res-q{font-size:15px;color:#cbd5e1;margin-bottom:12px;line-height:1.55}
+.res-i{font-size:16px;color:#fff;line-height:1.65;border-left:3px solid #00ff88;padding:8px 12px;margin-top:10px;background:rgba(0,255,136,.04)}
+.res-tag{display:inline-block;font:700 9px Orbitron,sans-serif;letter-spacing:1px;padding:3px 8px;border-radius:3px;margin-left:8px;vertical-align:middle}
+.tag-conf{background:rgba(255,51,0,.18);color:#ff7a5c}.tag-expl{background:rgba(0,212,255,.15);color:#00d4ff}.tag-ctrl{background:rgba(255,204,0,.15);color:#ffcc00}.tag-desc{background:rgba(139,155,180,.18);color:#8b9bb4}
+.tscroll{overflow-x:auto}
+.stat-table td.l,.stat-table th:first-child{text-align:left}
+.sig{color:#00ff88;font-weight:700}
+.nw{white-space:nowrap}
 @media(max-width:768px){
   nav{padding:8px 14px}.nav-link{padding:8px 10px;font-size:10px;letter-spacing:1px}.nav-brand{font-size:13px}
   .chart-grid{grid-template-columns:1fr}.methodology{flex-direction:column}.method-text{padding:26px}
@@ -388,55 +397,101 @@ footer{background:#030406;border-top:1px solid var(--border);padding:36px 20px;t
 <div id="analysis" class="page">
   <div class="analysis-dashboard">
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">GEÇERLİ KATILIMCI (N)</div><div class="kpi-value" id="kpi-n">—</div><div class="kpi-sub" id="kpi-n-sub">Veri yükleniyor</div></div>
-      <div class="kpi-card"><div class="kpi-label">ORT. HIZ FARKI (KLASİK − PFS)</div><div class="kpi-value" style="color:var(--accent)" id="kpi-drop">—</div><div class="kpi-sub" id="kpi-drop-sub">km/h (+ değer: PFS'de daha düşük hız)</div></div>
-      <div class="kpi-card"><div class="kpi-label">EŞLİ t-TESTİ p DEĞERİ</div><div class="kpi-value" id="kpi-p">—</div><div class="kpi-sub" id="kpi-p-sub"></div></div>
-      <div class="kpi-card"><div class="kpi-label">ETKİ BÜYÜKLÜĞÜ (dz)</div><div class="kpi-value" id="kpi-d">—</div><div class="kpi-sub" id="kpi-d-sub"></div></div>
+      <div class="kpi-card"><div class="kpi-label">ANALİZE GİREN KATILIMCI (N)</div><div class="kpi-value" id="kpi-n">—</div><div class="kpi-sub" id="kpi-n-sub">Veri yükleniyor</div></div>
+      <div class="kpi-card"><div class="kpi-label">H₁ · KLASİK − PFS</div><div class="kpi-value" style="color:var(--accent)" id="kpi-h1">—</div><div class="kpi-sub" id="kpi-h1-sub"></div></div>
+      <div class="kpi-card"><div class="kpi-label">H₂ · KLASİK+MESAFE − PFS</div><div class="kpi-value" style="color:var(--accent)" id="kpi-h2">—</div><div class="kpi-sub" id="kpi-h2-sub"></div></div>
+      <div class="kpi-card"><div class="kpi-label">ETKİ BÜYÜKLÜĞÜ (dz, H₁)</div><div class="kpi-value" id="kpi-d">—</div><div class="kpi-sub" id="kpi-d-sub"></div></div>
     </div>
 
-    <div class="table-wrap">
-      <div class="chart-header">📋 EŞLİ KARŞILAŞTIRMALAR (KATILIMCI BAŞINA 3 YOL KOŞULU ORTALAMASI)</div>
-      <table class="stat-table" id="stat-table"></table>
-      <div class="small-note">p<sub>düz.</sub>: 3 karşılaştırma için Bonferroni düzeltmesi (p × 3). GA: ortalama farkın %95 güven aralığı. dz: eşli örneklemler için Cohen'in etki büyüklüğü. Wilcoxon: işaretli sıralar testi (normal yaklaşım, bağ düzeltmeli).</div>
+    <div class="res-card">
+      <div class="chart-header">1 · VERİ AKIŞI VE AYIKLAMA</div>
+      <div class="res-q">Tablodaki kayıtlardan kaç katılımcı analize girdi, hangi kayıtlar neden dışarıda kaldı?</div>
+      <div class="tscroll"><table class="stat-table" id="t-flow"></table></div>
+      <div class="res-i" id="i-flow"></div>
     </div>
 
-    <div class="chart-grid">
-      <div class="chart-card">
-        <div class="chart-header">📊 YOL KOŞULUNA GÖRE ORTALAMA SEÇİLEN HIZ</div>
-        <div class="chart-desc">Üç gösterge düzeninde, kuru, ıslak ve buzlu zeminde katılımcıların seçtiği ortalama hız (km/h).</div>
-        <div class="chart-container"><canvas id="weatherChart"></canvas></div>
+    <div class="res-card">
+      <div class="chart-header">2 · KATILIMCI PROFİLİ</div>
+      <div class="res-q">Analize giren katılımcıların cinsiyet, yaş, ehliyet, kaza geçmişi, cihaz ve giriş yöntemi dağılımı.</div>
+      <div class="tscroll"><table class="stat-table" id="t-profile"></table></div>
+      <div class="res-i" id="i-profile"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">3 · BETİMSEL İSTATİSTİKLER <span class="res-tag tag-desc">BETİMSEL</span></div>
+      <div class="res-q">Her göstergede ve her zeminde katılımcıların seçtiği hız (km/h). Her katılımcının gösterge puanı, üç zeminin ortalamasıdır.</div>
+      <div class="tscroll"><table class="stat-table" id="t-desc"></table></div>
+      <div class="chart-container" style="margin-top:14px"><canvas id="weatherChart"></canvas></div>
+      <div class="res-i" id="i-desc"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">4 · GÖSTERGE KARŞILAŞTIRMASI (H₁ VE H₂) <span class="res-tag tag-conf">DOĞRULAYICI</span></div>
+      <div class="res-q">
+        <b>H₁:</b> PFS'de seçilen ortalama hız Klasik göstergeden düşüktür. <b>H₂:</b> PFS'de seçilen ortalama hız Klasik+Mesafe (tek renk) göstergesinden düşüktür.
+        Önce üç gösterge tek analizde, sonra ikili olarak karşılaştırılır.
       </div>
-      <div class="chart-card">
-        <div class="chart-header">📊 KATILIMCI FARKLARININ DAĞILIMI</div>
-        <div class="chart-desc">Her katılımcı için (Klasik − PFS) ortalama hız farkının dağılımı. 0'ın sağı, PFS'de daha düşük hız seçildiğini gösterir.</div>
-        <div class="chart-container"><canvas id="histChart"></canvas></div>
+      <div class="tscroll"><table class="stat-table" id="t-omni"></table></div>
+      <div class="tscroll"><table class="stat-table" id="t-pair"></table></div>
+      <div class="small-note">p düz.: 3 ikili karşılaştırma için Bonferroni düzeltmesi (p × 3). Birincil test, fark puanlarının Shapiro–Wilk normallik testine göre seçilir (normalse eşli t, değilse Wilcoxon). GA: ortalama farkın %95 güven aralığı. dz: eşli örneklemler için Cohen'in etki büyüklüğü. Testler iki yönlüdür.</div>
+      <div class="res-i" id="i-conf"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">5 · KATILIMCI FARKLARININ DAĞILIMI <span class="res-tag tag-desc">BETİMSEL</span></div>
+      <div class="res-q">Her katılımcı için (Klasik − PFS) ortalama hız farkı. 0'ın sağı, PFS'de daha düşük hız seçildiğini gösterir.</div>
+      <div class="chart-container"><canvas id="histChart"></canvas></div>
+      <div class="res-i" id="i-hist"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">6 · KATILIMCI ÖZELLİKLERİ <span class="res-tag tag-expl">KEŞİFSEL</span></div>
+      <div class="res-q">PFS'nin hız düşürme etkisi (Klasik − PFS) cinsiyete, ehliyet sahipliğine, kaza geçmişine ve yaş aralığına göre farklı mı? Bunlar için önceden bir beklenti belirlenmemiştir; sonuçlar hipotez sınaması olarak değil, sonraki çalışmalar için hipotez üretmek amacıyla yorumlanır.</div>
+      <div class="tscroll"><table class="stat-table" id="t-expl"></table></div>
+      <div class="small-note">p düz.: dört keşifsel test için Benjamini–Hochberg yanlış keşif oranı düzeltmesi. Birincil test, grupların Shapiro–Wilk normallik testine göre seçilir. Etki: d (Cohen), r (sıra-biserial), η² veya ε².</div>
+      <div style="margin-top:14px;max-width:260px">
+        <select id="group-select">
+          <option value="cinsiyet">Cinsiyet</option><option value="yas_araligi">Yaş aralığı</option><option value="ehliyet">Ehliyet</option><option value="kaza">Kaza geçmişi</option><option value="girdi">Giriş yöntemi</option><option value="cihaz">Cihaz</option>
+        </select>
       </div>
-      <div class="chart-card">
-        <div class="chart-header">📊 GRUP BAZLI ORTALAMA FARK</div>
-        <div class="chart-desc">
-          <select id="group-select" style="max-width:260px;padding:8px">
-            <option value="cinsiyet">Cinsiyet</option><option value="yas_araligi">Yaş aralığı</option><option value="ehliyet">Ehliyet</option><option value="kaza">Kaza geçmişi</option><option value="girdi">Giriş yöntemi</option><option value="cihaz">Cihaz</option>
-          </select>
-          <div style="margin-top:8px">Seçilen gruba göre ortalama (Klasik − PFS) hız farkı. Çubuk etiketlerindeki n, gruptaki kişi sayısıdır.</div>
-        </div>
-        <div class="chart-container"><canvas id="groupChart"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-header">📊 SIRA ETKİSİ KONTROLÜ</div>
-        <div class="chart-desc">Gösterge sunum sırasına göre ortalama (Klasik − PFS) farkı. Sıra etkisi yoksa gruplar birbirine yakın olmalıdır.</div>
-        <div class="chart-container"><canvas id="orderChart"></canvas></div>
-      </div>
+      <div class="chart-container" style="margin-top:10px"><canvas id="groupChart"></canvas></div>
+      <div class="res-i" id="i-expl"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">7 · ZEMİN KOŞULU VE GÖSTERGE × ZEMİN <span class="res-tag tag-ctrl">KONTROL</span></div>
+      <div class="res-q">Seçilen hız zemine göre değişiyor mu, gösterge etkisi zemine göre farklılaşıyor mu? (3 × 3 tekrarlı ölçümler ANOVA; aynı kişinin 9 ölçümü bağımlıdır. Dengeli desende karışık doğrusal modelle eşdeğerdir.)</div>
+      <div class="tscroll"><table class="stat-table" id="t-zemin"></table></div>
+      <div class="tscroll"><table class="stat-table" id="t-zpost"></table></div>
+      <div class="small-note">p (GG): Greenhouse–Geisser küresellik düzeltmeli p. ηp²: kısmi eta kare. İkili zemin karşılaştırmalarında p düz.: Bonferroni (p × 3).</div>
+      <div class="res-i" id="i-zemin"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">8 · SIRA ETKİSİ KONTROLÜ <span class="res-tag tag-ctrl">KONTROL</span></div>
+      <div class="res-q">Gösterge sunum sırası sonucu etkiliyor mu? İlk görülen göstergeye göre (Klasik − PFS) farkı karşılaştırılır.</div>
+      <div class="tscroll"><table class="stat-table" id="t-order"></table></div>
+      <div class="chart-container" style="margin-top:14px"><canvas id="orderChart"></canvas></div>
+      <div class="res-i" id="i-order"></div>
+    </div>
+
+    <div class="res-card">
+      <div class="chart-header">9 · DUYARLILIK ANALİZİ <span class="res-tag tag-ctrl">KONTROL</span></div>
+      <div class="res-q">Ana sonuçlar, farklı katılımcı alt kümelerinde de aynı çıkıyor mu? (üst sınıra yakın hız seçenler çıkarılınca, yalnız mobil ya da yalnız masaüstü cihaz kullananlarda)</div>
+      <div class="tscroll"><table class="stat-table" id="t-sens"></table></div>
+      <div class="res-i" id="i-sens"></div>
     </div>
 
     <div class="academic-box">
-      <div class="academic-title">🔍 OTOMATİK ÖZET (VERİDEN HESAPLANIR)</div>
+      <div class="academic-title">🔍 OTOMATİK BULGULAR METNİ (VERİDEN HESAPLANIR)</div>
       <div class="academic-text" id="auto-text">Veri yükleniyor…</div>
-      <div class="small-note">Sınırlılıklar: Ölçülen değişken, simülasyonda "güvende hissedilen en yüksek hız" tercihidir; gerçek sürüş davranışı değildir. Katılımcılar gönüllü ve çevrim içi toplandığı için örneklem rastgele değildir. Rapordaki nihai analizler ham veri üzerinden bir istatistik yazılımıyla (ör. SPSS, jamovi) da doğrulanmalıdır (normallik testi dâhil).</div>
+      <div class="small-note">Sınırlılıklar: Ölçülen değişken, simülasyonda "güvende hissedilen en yüksek hız" tercihidir; gerçek sürüş davranışı değildir. Katılımcılar gönüllü ve çevrim içi toplandığı için örneklem rastgele değildir. Hız göstergesi 144 km/h'de bittiği için bu sınıra ulaşanların gerçek tercihi daha yüksek olabilir. Sayfadaki testler Python (SciPy, statsmodels) çıktılarıyla karşılaştırılarak doğrulanmıştır.</div>
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn-secondary" id="btn-csv">Anonim Ham Veriyi İndir (CSV)</button>
+        <button class="btn-secondary" id="btn-csv2">Analize Giren Veriyi İndir (CSV)</button>
         <button class="btn-secondary" id="btn-reload">Yenile</button>
       </div>
-      <div class="spss-tag" id="data-tag">Veri kaynağı: Google Sheets (anonim) | Hesaplama: tarayıcı içi (eşli t, Wilcoxon) | Grafik: Chart.js</div>
+      <div class="spss-tag" id="data-tag">Veri kaynağı: Google Sheets (anonim) | Hesaplama: tarayıcı içi | Grafik: Chart.js</div>
     </div>
   </div>
 </div>
@@ -474,7 +529,11 @@ const CONFIG = {
   CONTACT_TEXT: "Proje ekibi",   // buraya iletişim e-postası yazılabilir
   HOLD_SECONDS: 1.0,        // hızın sabit tutulacağı süre
   HOLD_TOLERANCE: 5,        // ± km/h
-  MIN_RECORD_SPEED: 40      // bunun altındaki hız kayda alınmaz
+  MIN_RECORD_SPEED: 40,     // bunun altındaki hız kayda alınmaz
+  // ── Analiz ayarları (sonuç sayfası) ──
+  ANALYSIS_START: '2026-11-10T00:00:00Z',  // bundan önceki onam zamanlı kayıtlar test girdisi sayılır, analize alınmaz
+  ANALYSIS_END: null,       // veri kapanış tarihi (ör. '2026-12-20T23:59:59+03:00'); null = açık
+  CEILING_ALL: 140          // dokuz denemenin tamamı bu hızın üstündeyse kayıt dışlanır
 };
 document.getElementById('contact-slot').textContent = CONFIG.CONTACT_TEXT;
 
@@ -863,118 +922,365 @@ requestAnimationFrame(loop);
 document.addEventListener('visibilitychange', () => { inp.btn.gas = inp.btn.brake = inp.key.gas = inp.key.brake = 0; });
 
 // ═══════════════════════════════════════════════════════════
-// İSTATİSTİK
+// İSTATİSTİK VE ANALİZ SAYFASI
+// ═══════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
+// İSTATİSTİK KÜTÜPHANESİ (tarayıcı içi; scipy/statsmodels ile doğrulanmıştır)
 // ═══════════════════════════════════════════════════════════
 function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
 function betacf(a, b, x) { const FP = 1e-300; let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < FP) d = FP; d = 1 / d; let h = d;
-  for (let m = 1; m <= 300; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; h *= d * c;
-    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; } return h; }
+  for (let m = 1; m <= 500; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-14) break; } return h; }
 function ibeta(x, a, b) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
 function tTwoP(t, df) { return ibeta(df / (df + t * t), df / 2, 0.5); }
-function tCrit(df) { let lo = 0, hi = 60; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (1 - 0.5 * tTwoP(m, df) < 0.975) lo = m; else hi = m; } return (lo + hi) / 2; }
-function erf(x) { const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
-const normCdf = z => 0.5 * (1 + erf(z / Math.SQRT2));
+function fSf(F, d1, d2) { if (!isFinite(F) || F <= 0) return 1; return ibeta(d2 / (d2 + d1 * F), d2 / 2, d1 / 2); }
+function gammaQ(a, x) {                      // düzenlenmiş üst eksik gama Q(a,x)
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, sum = 1 / a, del = sum; for (let n = 0; n < 500; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-14) break; } return 1 - sum * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d; for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2Sf = (x, df) => (!isFinite(x) || x <= 0) ? 1 : gammaQ(df / 2, x / 2);
+function tCrit(df) { let lo = 0, hi = 200; for (let i = 0; i < 90; i++) { const m = (lo + hi) / 2; if (1 - 0.5 * tTwoP(m, df) < 0.975) lo = m; else hi = m; } return (lo + hi) / 2; }
+function erfc(x) { const z = Math.abs(x), t = 1 / (1 + 0.5 * z); const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))); return x >= 0 ? r : 2 - r; }
+const normCdf = z => 0.5 * erfc(-z / Math.SQRT2);
+const normSf = z => 0.5 * erfc(z / Math.SQRT2);
+function qnorm(p) {                          // Wichura AS241
+  const q = p - 0.5; let r, v;
+  if (Math.abs(q) <= 0.425) { r = 0.180625 - q * q;
+    return q * (((((((r * 2509.0809287301226727 + 33430.575583588128105) * r + 67265.770927008700853) * r + 45921.953931549871457) * r + 13731.693765509461125) * r + 1971.5909503065514427) * r + 133.14166789178437745) * r + 3.387132872796366608) / (((((((r * 5226.495278852545925 + 28729.085735721942674) * r + 39307.89580009271061) * r + 21213.794301586595867) * r + 5394.1960214247511077) * r + 687.1870074920579083) * r + 42.313330701600911252) * r + 1); }
+  r = q < 0 ? p : 1 - p; r = Math.sqrt(-Math.log(r));
+  if (r <= 5) { r -= 1.6; v = (((((((r * 7.7454501427834140764e-4 + 0.0227238449892691845833) * r + 0.24178072517745061177) * r + 1.27045825245236838258) * r + 3.64784832476320460504) * r + 5.7694972214606914055) * r + 4.6303378461565452959) * r + 1.42343711074968357734) / (((((((r * 1.05075007164441684324e-9 + 5.475938084995344946e-4) * r + 0.0151986665636164571966) * r + 0.14810397642748007459) * r + 0.68976733498510000455) * r + 1.6763848301838038494) * r + 2.05319162663775882187) * r + 1); }
+  else { r -= 5; v = (((((((r * 2.01033439929228813265e-7 + 2.71155556874348757815e-5) * r + 0.0012426609473880784386) * r + 0.026532189526576123093) * r + 0.29656057182850489123) * r + 1.7848265399172913358) * r + 5.4637849111641143699) * r + 6.6579046435011037772) / (((((((r * 2.04426310338993978564e-15 + 1.4215117583164458887e-7) * r + 1.8463183175100546818e-5) * r + 7.868691311456132591e-4) * r + 0.0148753612908506148525) * r + 0.13692988092273580531) * r + 0.59983220655588793769) * r + 1); }
+  return q < 0 ? -v : v;
+}
 function sd(a) { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); }
-function pairedStats(x, y) {                 // fark = x − y
-  const d = x.map((v, i) => v - y[i]), n = d.length, md = mean(d), s = n > 1 ? sd(d) : NaN, se = s / Math.sqrt(n);
-  const t = md / se, df = n - 1, p = tTwoP(t, df), tc = tCrit(df);
-  return { n, mx: mean(x), my: mean(y), md, sd: s, t, df, p, ci: [md - tc * se, md + tc * se], dz: md / s, wp: wilcoxon(d) };
+function quantile(a, q) { const s = a.slice().sort((x, y) => x - y), p = (s.length - 1) * q, i = Math.floor(p); return s[i] + (s[Math.min(i + 1, s.length - 1)] - s[i]) * (p - i); }
+const median = a => quantile(a, 0.5);
+
+// Shapiro–Wilk (Royston 1995, AS R94)
+function shapiroWilk(x) {
+  const n = x.length; if (n < 3 || n > 5000) return { W: NaN, p: NaN };
+  const y = x.slice().sort((a, b) => a - b), range = y[n - 1] - y[0]; if (range < 1e-12) return { W: NaN, p: NaN };
+  const poly = (cc, nord, v) => { let ret = cc[0]; if (nord > 1) { let p = v * cc[nord - 1]; for (let j = nord - 2; j > 0; j--) p = (p + cc[j]) * v; ret += p; } return ret; };
+  const c1 = [0, 0.221157, -0.147981, -2.07119, 4.434685, -2.706056], c2 = [0, 0.042981, -0.293762, -1.752461, 5.682633, -3.582633];
+  const c3 = [0.544, -0.39978, 0.025054, -6.714e-4], c4 = [1.3822, -0.77857, 0.062767, -0.0020322], c5 = [-1.5861, -0.31082, -0.083751, 0.0038915], c6 = [-0.4803, -0.082676, 0.0030302], g = [-2.273, 0.459];
+  const nn2 = Math.floor(n / 2), a = new Array(nn2 + 1);
+  if (n === 3) a[1] = Math.SQRT1_2;
+  else {
+    const an25 = n + 0.25, m = []; let summ2 = 0;
+    for (let i = 1; i <= nn2; i++) { m[i] = qnorm((i - 0.375) / an25); summ2 += m[i] * m[i]; }
+    summ2 *= 2; const ss = Math.sqrt(summ2), rsn = 1 / Math.sqrt(n), a1 = poly(c1, 6, rsn) - m[1] / ss; let i1, fac;
+    if (n > 5) { i1 = 3; const a2 = -m[2] / ss + poly(c2, 6, rsn); fac = Math.sqrt((summ2 - 2 * m[1] * m[1] - 2 * m[2] * m[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2)); a[2] = a2; }
+    else { i1 = 2; fac = Math.sqrt((summ2 - 2 * m[1] * m[1]) / (1 - 2 * a1 * a1)); }
+    a[1] = a1; for (let i = i1; i <= nn2; i++) a[i] = -m[i] / fac;
+  }
+  let b = 0; for (let i = 1; i <= nn2; i++) b += a[i] * (y[n - i] - y[i - 1]);
+  const mu = mean(y); let ss = 0; y.forEach(v => ss += (v - mu) ** 2);
+  let W = b * b / ss; if (W > 1) W = 1;
+  let p;
+  if (n === 3) { p = 1.90985931710274 * (Math.asin(Math.sqrt(W)) - 1.04719755119660); if (p < 0) p = 0; }
+  else {
+    const yy = Math.log(1 - W), xx = Math.log(n); let m, s, z;
+    if (n <= 11) { const gm = poly(g, 2, n); if (yy >= gm) return { W, p: 1e-99 }; z = (-Math.log(gm - yy) - poly(c3, 4, n)) / Math.exp(poly(c4, 4, n)); }
+    else { m = poly(c5, 4, xx); s = Math.exp(poly(c6, 3, xx)); z = (yy - m) / s; }
+    p = normSf(z);
+  }
+  return { W, p };
 }
+
+// Sıralama (bağlı değerler için ortalama sıra) ve bağ düzeltmesi
+function rankAvg(v) {
+  const n = v.length, idx = v.map((_, i) => i).sort((a, b) => v[a] - v[b]), r = new Array(n); let tie = 0;
+  for (let i = 0; i < n;) { let j = i; while (j + 1 < n && v[idx[j + 1]] === v[idx[i]]) j++; const rk = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k]] = rk; const c = j - i + 1; tie += c ** 3 - c; i = j + 1; }
+  return { r, tie };
+}
+
+// Eşli karşılaştırma (fark = x − y)
 function wilcoxon(d) {
-  const nz = d.filter(v => Math.abs(v) > 1e-9); const n = nz.length; if (n < 6) return NaN;
-  const idx = nz.map((v, i) => i).sort((a, b) => Math.abs(nz[a]) - Math.abs(nz[b])), rank = new Array(n); let tie = 0;
-  for (let i = 0; i < n;) { let j = i; while (j + 1 < n && Math.abs(Math.abs(nz[idx[j + 1]]) - Math.abs(nz[idx[i]])) < 1e-9) j++; const r = (i + j) / 2 + 1; for (let k = i; k <= j; k++) rank[idx[k]] = r; const c = j - i + 1; tie += c ** 3 - c; i = j + 1; }
-  let wp = 0; nz.forEach((v, i) => { if (v > 0) wp += rank[i]; });
+  const nz = d.filter(v => Math.abs(v) > 1e-9), n = nz.length; if (n < 6) return NaN;
+  const { r, tie } = rankAvg(nz.map(Math.abs)); let wp = 0; nz.forEach((v, i) => { if (v > 0) wp += r[i]; });
   const mu = n * (n + 1) / 4, sg = Math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - tie / 48); if (sg === 0) return NaN;
-  const z = (Math.abs(wp - mu) - 0.5) / sg; return 2 * (1 - normCdf(Math.max(z, 0)));
+  const z = (Math.abs(wp - mu) - 0.5) / sg; return 2 * normSf(Math.max(z, 0));
 }
-const fmtP = p => isNaN(p) ? '—' : p < 0.001 ? '< 0,001' : p.toFixed(3).replace('.', ',');
+function pairedStats(x, y) {
+  const d = x.map((v, i) => v - y[i]), n = d.length, md = mean(d), s = n > 1 ? sd(d) : NaN, se = s / Math.sqrt(n);
+  const t = md / se, df = n - 1, p = tTwoP(t, df), tc = tCrit(df), sw = shapiroWilk(d), wp = wilcoxon(d);
+  const normal = !(sw.p < 0.05);                       // normal değilse birincil test Wilcoxon
+  return { n, mx: mean(x), my: mean(y), md, sd: s, t, df, p, ci: [md - tc * se, md + tc * se], dz: md / s, wp, swp: sw.p, normal, prim: normal ? 't' : 'W', pPrim: normal ? p : wp };
+}
+// Bağımsız iki grup
+function welch(x, y) {
+  const n1 = x.length, n2 = y.length, m1 = mean(x), m2 = mean(y), v1 = sd(x) ** 2, v2 = sd(y) ** 2, se = Math.sqrt(v1 / n1 + v2 / n2), t = (m1 - m2) / se;
+  const df = (v1 / n1 + v2 / n2) ** 2 / ((v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1)), tc = tCrit(df), sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2));
+  return { n1, n2, m1, m2, md: m1 - m2, t, df, p: tTwoP(t, df), ci: [m1 - m2 - tc * se, m1 - m2 + tc * se], d: (m1 - m2) / sp };
+}
+function mannWhitney(x, y) {
+  const n1 = x.length, n2 = y.length, N = n1 + n2, { r, tie } = rankAvg(x.concat(y)); let R1 = 0; for (let i = 0; i < n1; i++) R1 += r[i];
+  const U1 = R1 - n1 * (n1 + 1) / 2, mu = n1 * n2 / 2, sg = Math.sqrt(n1 * n2 / 12 * ((N + 1) - tie / (N * (N - 1))));
+  const z = (Math.abs(U1 - mu) - 0.5) / sg; return { U: U1, z, p: sg > 0 ? 2 * normSf(Math.max(z, 0)) : NaN, rbc: 2 * U1 / (n1 * n2) - 1 };
+}
+function twoGroup(x, y) {                         // normalliğe göre Welch t / Mann–Whitney
+  const w = welch(x, y), mw = mannWhitney(x, y), sx = shapiroWilk(x).p, sy = shapiroWilk(y).p, swp = Math.min(isNaN(sx) ? 1 : sx, isNaN(sy) ? 1 : sy), normal = !(swp < 0.05);
+  return { w, mw, swp, normal, prim: normal ? 'Welch t' : 'Mann–Whitney U', p: normal ? w.p : mw.p, eff: normal ? w.d : mw.rbc, effName: normal ? 'd' : 'r' };
+}
+// Üç ve daha çok bağımsız grup
+function oneWayAnova(gs) {
+  const k = gs.length, all = [].concat(...gs), N = all.length, gm = mean(all); let ssb = 0, ssw = 0;
+  gs.forEach(g => { const m = mean(g); ssb += g.length * (m - gm) ** 2; g.forEach(v => ssw += (v - m) ** 2); });
+  const d1 = k - 1, d2 = N - k, F = (ssb / d1) / (ssw / d2); return { F, d1, d2, p: fSf(F, d1, d2), eta2: ssb / (ssb + ssw) };
+}
+function kruskal(gs) {
+  const all = [].concat(...gs), N = all.length, { r, tie } = rankAvg(all); let h = 0, pos = 0;
+  gs.forEach(g => { let s = 0; for (let i = 0; i < g.length; i++) s += r[pos + i]; pos += g.length; h += s * s / g.length; });
+  let H = 12 / (N * (N + 1)) * h - 3 * (N + 1); H /= (1 - tie / (N ** 3 - N)); const df = gs.length - 1;
+  return { H, df, p: chi2Sf(H, df), eps2: H / ((N * N - 1) / (N + 1)) };
+}
+function multiGroup(gs) {
+  const a = oneWayAnova(gs), k = kruskal(gs), res = [].concat(...gs.map(g => { const m = mean(g); return g.map(v => v - m); })), swp = shapiroWilk(res).p, normal = !(swp < 0.05);
+  return { a, k, swp, normal, prim: normal ? 'Tek yönlü ANOVA' : 'Kruskal–Wallis', stat: normal ? `F(${a.d1}; ${a.d2}) = ` + a.F.toFixed(2).replace('.', ',') : `H(${k.df}) = ` + k.H.toFixed(2).replace('.', ','), p: normal ? a.p : k.p, eff: normal ? a.eta2 : k.eps2, effName: normal ? 'η²' : 'ε²' };
+}
+// Tekrarlı ölçümler: satırlar katılımcı, sütunlar koşul
+function friedman(Y) {
+  const n = Y.length, k = Y[0].length, R = new Array(k).fill(0); let tie = 0;
+  Y.forEach(row => { const rk = rankAvg(row); rk.r.forEach((v, j) => R[j] += v); tie += rk.tie; });
+  let Q = 12 / (n * k * (k + 1)) * R.reduce((s, v) => s + v * v, 0) - 3 * n * (k + 1); Q /= (1 - tie / (n * k * (k * k - 1)));
+  return { Q, df: k - 1, p: chi2Sf(Q, k - 1), W: Q / (n * (k - 1)) };
+}
+function helmert(k) { const H = []; for (let j = 1; j < k; j++) { const r = new Array(k).fill(0); for (let i = 0; i < j; i++) r[i] = 1; r[j] = -j; const nm = Math.sqrt(j * (j + 1)); H.push(r.map(v => v / nm)); } return H; }
+const kron = (A, B) => { const out = []; A.forEach(a => B.forEach(b => { const r = []; a.forEach(x => b.forEach(y => r.push(x * y))); out.push(r); })); return out; };
+function rmEffect(Y, C) {                           // Y: n×hücre, C: d×hücre ortonormal karşıtlıklar
+  const n = Y.length, d = C.length, Z = Y.map(row => C.map(c => c.reduce((s, v, i) => s + v * row[i], 0)));
+  const zb = C.map((_, j) => mean(Z.map(z => z[j]))), S = []; for (let a = 0; a < d; a++) { S.push([]); for (let b = 0; b < d; b++) { let s = 0; Z.forEach(z => s += (z[a] - zb[a]) * (z[b] - zb[b])); S[a].push(s / (n - 1)); } }
+  let tr = 0, tr2 = 0; for (let a = 0; a < d; a++) { tr += S[a][a]; for (let b = 0; b < d; b++) tr2 += S[a][b] ** 2; }
+  const ss = zb.reduce((s, v) => s + v * v, 0), F = n * ss / tr, eps = Math.min(1, tr * tr / (d * tr2)), d1 = d, d2 = d * (n - 1);
+  return { F, d1, d2, eps, p: fSf(F, d1, d2), pGG: fSf(F, d1 * eps, d2 * eps), eta2: n * ss / (n * ss + (n - 1) * tr) };
+}
+function rmOneWay(Y) { return rmEffect(Y, helmert(Y[0].length)); }
+function rmTwoWay(Y, a, b) {                        // Y: n×(a·b), hücre sırası = i*b + j
+  const Ha = helmert(a), Hb = helmert(b), oa = [new Array(a).fill(1 / Math.sqrt(a))], ob = [new Array(b).fill(1 / Math.sqrt(b))];
+  return { A: rmEffect(Y, kron(Ha, ob)), B: rmEffect(Y, kron(oa, Hb)), AB: rmEffect(Y, kron(Ha, Hb)) };
+}
+function bhAdjust(p) {                              // Benjamini–Hochberg
+  const m = p.length, idx = p.map((v, i) => i).sort((a, b) => p[a] - p[b]), adj = new Array(m); let prev = 1;
+  for (let k = m - 1; k >= 0; k--) { const i = idx[k]; prev = Math.min(prev, p[i] * m / (k + 1)); adj[i] = Math.min(1, prev); } return adj;
+}
+if (typeof module !== 'undefined') module.exports = { shapiroWilk, wilcoxon, pairedStats, welch, mannWhitney, twoGroup, oneWayAnova, kruskal, multiGroup, friedman, rmOneWay, rmTwoWay, bhAdjust, qnorm, normCdf, chi2Sf, fSf, tTwoP, tCrit, mean, sd };
+
+const fmtP = p => (p === undefined || isNaN(p)) ? '—' : p < 0.001 ? '< 0,001' : p.toFixed(3).replace('.', ',');
 const pTxt = p => isNaN(p) ? 'p hesaplanamadı' : p < 0.001 ? 'p < 0,001' : 'p = ' + fmtP(p);
-const f1 = x => isNaN(x) ? '—' : x.toFixed(1).replace('.', ',');
-const f2 = x => isNaN(x) ? '—' : x.toFixed(2).replace('.', ',');
+const f1 = x => (x === undefined || isNaN(x)) ? '—' : x.toFixed(1).replace('.', ',');
+const f2 = x => (x === undefined || isNaN(x)) ? '—' : x.toFixed(2).replace('.', ',');
+const pEq = p => isNaN(p) ? 'hesaplanamadı' : p < 0.001 ? '< 0,001' : '= ' + fmtP(p);
+const pc = p => (!isNaN(p) && p < 0.05) ? `<b class="sig nw">${fmtP(p)}</b>` : `<span class="nw">${fmtP(p)}</span>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ci2 = c => `[${f1(c[0])} ; ${f1(c[1])}]`;
+const pct = (a, b) => b ? '%' + (100 * a / b).toFixed(0) : '—';
+const effWord = a => { a = Math.abs(a); return a < 0.2 ? 'çok küçük' : a < 0.5 ? 'küçük' : a < 0.8 ? 'orta' : 'büyük'; };
 
 // ═══════════════════════════════════════════════════════════
-// ANALİZ SAYFASI
+// ANALİZ SAYFASI — veri hazırlama
 // ═══════════════════════════════════════════════════════════
+const GA = ['klasik', 'mesafe', 'pfs'], WE = ['kuru', 'islak', 'buzlu'], G_NAME = { klasik: 'Klasik', mesafe: 'Klasik+Mesafe', pfs: 'PFS' }, W_NAME = { kuru: 'Kuru', islak: 'Islak', buzlu: 'Buzlu' };
 const COLS = ['kuru_klasik', 'kuru_mesafe', 'kuru_pfs', 'islak_klasik', 'islak_mesafe', 'islak_pfs', 'buzlu_klasik', 'buzlu_mesafe', 'buzlu_pfs'];
-let allRows = [], validRows = [], charts = {};
-function isValid(r) { return COLS.every(c => { const v = parseFloat(r[c]); return isFinite(v) && v >= CONFIG.MIN_RECORD_SPEED && v <= MAX_SPEED + 1; }); }
-const gm = (r, g) => mean(['kuru', 'islak', 'buzlu'].map(w => parseFloat(r[w + '_' + g])));
+let allRows = [], AR = [], flowSteps = [], charts = {}, RES = null;
+const num = (r, c) => parseFloat(r[c]);
+const isValid = r => COLS.every(c => { const v = num(r, c); return isFinite(v) && v >= CONFIG.MIN_RECORD_SPEED && v <= MAX_SPEED + 1; });
+const gm = (r, g) => mean(WE.map(w => num(r, w + '_' + g)));
+const wm = (r, w) => mean(GA.map(g => num(r, w + '_' + g)));
+const ceilN = r => COLS.filter(c => num(r, c) >= CONFIG.CEILING_ALL).length;
 
+function prepare(all) {
+  const steps = [{ label: 'Tablodaki toplam kayıt', removed: null, left: all.length }]; let cur = all.slice();
+  const step = (label, keep) => { const b = cur.length; cur = cur.filter(keep); steps.push({ label, removed: b - cur.length, left: cur.length }); };
+  step('Eksik veya geçersiz hız değeri (40–145 km/h dışı)', isValid);
+  step('Onam kaydı olmayan satır', r => !!r.onam_zamani);
+  cur.sort((a, b) => String(a.zaman_damgasi).localeCompare(String(b.zaman_damgasi)));
+  const seen = new Set();
+  step('Aynı onam zamanını taşıyan tekrarlı kayıt', r => { const k = String(r.onam_zamani); if (seen.has(k)) return false; seen.add(k); return true; });
+  const t0 = CONFIG.ANALYSIS_START ? Date.parse(CONFIG.ANALYSIS_START) : null, t1 = CONFIG.ANALYSIS_END ? Date.parse(CONFIG.ANALYSIS_END) : null;
+  step('Analiz dönemi dışı (test girdileri' + (t1 ? ' ve kapanış tarihinden sonrası' : '') + ')', r => { const t = Date.parse(r.onam_zamani); if (!isFinite(t)) return false; return !(t0 && t < t0) && !(t1 && t > t1); });
+  step(`Dokuz denemenin tamamında ≥ ${CONFIG.CEILING_ALL} km/h yanıt`, r => !COLS.every(c => num(r, c) >= CONFIG.CEILING_ALL));
+  return { rows: cur, steps };
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANALİZ SAYFASI — hesaplamalar
+// ═══════════════════════════════════════════════════════════
+function analyze(rs) {
+  const K = rs.map(r => gm(r, 'klasik')), M = rs.map(r => gm(r, 'mesafe')), P = rs.map(r => gm(r, 'pfs'));
+  const pairs = [
+    { key: 'H1', tag: 'H₁', name: 'Klasik − PFS', s: pairedStats(K, P), hyp: true },
+    { key: 'H2', tag: 'H₂', name: 'Klasik+Mesafe − PFS', s: pairedStats(M, P), hyp: true },
+    { key: 'D', tag: 'betimsel', name: 'Klasik − Klasik+Mesafe', s: pairedStats(K, M), hyp: false }];
+  pairs.forEach(p => { const b = isNaN(p.s.pPrim) ? p.s.p : p.s.pPrim; p.padj = Math.min(1, b * 3); p.sig = p.padj < 0.05; });
+  const Y3 = rs.map((_, i) => [K[i], M[i], P[i]]);
+  return { n: rs.length, K, M, P, drop: K.map((k, i) => k - P[i]), pairs, rm: rmOneWay(Y3), fr: friedman(Y3), allNormal: pairs.every(p => p.s.normal) };
+}
+function decide(p) {
+  if (p.sig && p.s.md > 0) return 'H₀ reddedildi: PFS\'de hız anlamlı biçimde daha düşük';
+  if (p.sig && p.s.md < 0) return 'Fark anlamlı, ancak beklenenin tersi yönde';
+  return 'H₀ reddedilemedi: anlamlı fark yok';
+}
+function primTxt(s) { return s.prim === 't' ? `eşli t(${s.df}) = ${f2(s.t)}, ${pTxt(s.p)}` : `Wilcoxon ${pTxt(s.wp)}`; }
+
+function exploratory(rs, drop) {
+  const specs = [{ key: 'cinsiyet', label: 'Cinsiyet', a: 'Kadın', b: 'Erkek' }, { key: 'ehliyet', label: 'Ehliyet sahipliği', a: 'Var', b: 'Yok' }, { key: 'kaza', label: 'Kaza geçmişi', a: 'Evet', b: 'Hayır' }, { key: 'yas_araligi', label: 'Yaş aralığı', groups: ['18–25', '26–45', '46+'] }];
+  const out = specs.map(sp => {
+    const names = sp.groups || [sp.a, sp.b], gs = names.map(g => { const arr = []; rs.forEach((r, i) => { if (r[sp.key] === g) arr.push(drop[i]); }); return arr; });
+    const o = { label: sp.label, names, gs, ok: gs.every(g => g.length >= 3) };
+    if (!o.ok) return o;
+    if (sp.groups) { const t = multiGroup(gs); Object.assign(o, { swp: t.swp, prim: t.prim, stat: t.stat, p: t.p, eff: `${t.effName} = ${f2(t.eff)}`, diff: '—' }); }
+    else { const t = twoGroup(gs[0], gs[1]); const st = t.normal ? `t(${f1(t.w.df)}) = ${f2(t.w.t)}` : `z = ${f2(t.mw.z)}`;
+      Object.assign(o, { swp: t.swp, prim: t.prim, stat: st, p: t.p, eff: `${t.effName} = ${f2(t.eff)}`, diff: `${names[0]} − ${names[1]} = ${f1(t.w.md)} ${ci2(t.w.ci)}` }); }
+    return o;
+  });
+  const idx = out.map((o, i) => o.ok && !isNaN(o.p) ? i : -1).filter(i => i >= 0), adj = bhAdjust(idx.map(i => out[i].p));
+  idx.forEach((i, k) => out[i].padj = adj[k]);
+  return out;
+}
+
+function groupsBy(rs, drop, key) {
+  const g = {}; rs.forEach((r, i) => { const k = r[key]; if (k === undefined || k === '') return; (g[k] = g[k] || []).push(drop[i]); }); return g;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANALİZ SAYFASI — görüntüleme
+// ═══════════════════════════════════════════════════════════
 async function loadAnalysis() {
   $('kpi-n').textContent = '…'; $('auto-text').textContent = 'Veri yükleniyor…';
   try {
     const res = await fetch(CONFIG.WEB_APP_URL + '?action=rows&_=' + Date.now()); const j = await res.json();
     allRows = Array.isArray(j.rows) ? j.rows : [];
   } catch (e) { $('kpi-n').textContent = '!'; $('kpi-n-sub').textContent = 'Bağlantı hatası'; $('auto-text').textContent = 'Veri alınamadı. Sayfayı yenileyin.'; return; }
-  validRows = allRows.filter(isValid); renderAnalysis();
+  runAnalysis();
 }
+function runAnalysis() { const p = prepare(allRows); AR = p.rows; flowSteps = p.steps; renderAnalysis(); }
 $('btn-reload').onclick = loadAnalysis;
 $('group-select').onchange = () => renderGroupChart();
 
 function mkChart(id, cfg) { if (charts[id]) charts[id].destroy(); charts[id] = new Chart($(id).getContext('2d'), cfg); }
 function baseOpts(extra) { return Object.assign({ responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: 'rgba(255,255,255,.07)' } }, x: { grid: { display: false } } } }, extra || {}); }
+const setTable = (id, head, body) => { $(id).innerHTML = '<tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr>' + body.map(r => '<tr>' + r.map((c, i) => `<td${i === 0 ? ' class="l"' : ''}>${c}</td>`).join('') + '</tr>').join(''); };
 
 function renderAnalysis() {
-  const n = validRows.length;
-  $('kpi-n').textContent = n; $('kpi-n-sub').textContent = `Toplam kayıt: ${allRows.length} · Geçersiz/eksik: ${allRows.length - n}`;
-  if (n < 3) { ['kpi-drop', 'kpi-p', 'kpi-d'].forEach(i => $(i).textContent = '—'); $('auto-text').textContent = 'İstatistik hesaplamak için en az 3 geçerli katılımcı gerekir.'; $('stat-table').innerHTML = ''; Object.values(charts).forEach(c => c.destroy()); charts = {}; return; }
+  const n = AR.length;
+  const flowBody = flowSteps.map(s => [esc(s.label), s.removed === null ? '—' : s.removed, s.left]);
+  setTable('t-flow', ['AŞAMA', 'ÇIKARILAN', 'KALAN'], flowBody);
+  $('i-flow').innerHTML = `Tabloda ${allRows.length} kayıt vardı; ayıklamadan sonra <b>${n}</b> katılımcı analize girdi. Aynı ölçütler tüm kayıtlara aynı biçimde uygulanır, ham veri değiştirilmez.`;
+  $('kpi-n').textContent = n; $('kpi-n-sub').textContent = `Toplam kayıt: ${allRows.length} · Çıkarılan: ${allRows.length - n}`;
+  if (n < 10) {
+    ['kpi-h1', 'kpi-h2', 'kpi-d'].forEach(i => $(i).textContent = '—'); ['kpi-h1-sub', 'kpi-h2-sub', 'kpi-d-sub'].forEach(i => $(i).textContent = '');
+    $('auto-text').textContent = 'İstatistik hesaplamak için en az 10 geçerli katılımcı gerekir.';
+    ['t-profile', 't-desc', 't-omni', 't-pair', 't-expl', 't-zemin', 't-zpost', 't-order', 't-sens'].forEach(i => $(i).innerHTML = '');
+    ['i-profile', 'i-desc', 'i-conf', 'i-hist', 'i-expl', 'i-zemin', 'i-order', 'i-sens'].forEach(i => $(i).textContent = '');
+    Object.values(charts).forEach(c => c.destroy()); charts = {}; return;
+  }
   Chart.defaults.color = '#8b9bb4'; Chart.defaults.font.family = "'Orbitron', sans-serif";
-  const K = validRows.map(r => gm(r, 'klasik')), M = validRows.map(r => gm(r, 'mesafe')), P = validRows.map(r => gm(r, 'pfs'));
-  const kp = pairedStats(K, P), km = pairedStats(K, M), mp = pairedStats(M, P);
-  $('kpi-drop').innerHTML = f1(kp.md) + ' <small>km/h</small>';
-  $('kpi-drop-sub').textContent = `%95 GA [${f1(kp.ci[0])} ; ${f1(kp.ci[1])}] · + değer: PFS'de daha düşük hız`;
-  $('kpi-p').textContent = fmtP(kp.p); $('kpi-p').style.color = kp.p < 0.05 ? '#00ff88' : '#ffcc00';
-  $('kpi-p-sub').textContent = kp.p < 0.05 ? 'p < 0,05: fark istatistiksel olarak anlamlı' : 'p ≥ 0,05: anlamlı fark bulunamadı';
-  $('kpi-d').textContent = f2(kp.dz); const a = Math.abs(kp.dz); $('kpi-d-sub').textContent = a < 0.2 ? 'çok küçük' : a < 0.5 ? 'küçük' : a < 0.8 ? 'orta' : 'büyük';
+  const R = RES = analyze(AR), [h1, h2, hd] = R.pairs;
 
-  const rows = [['Klasik − PFS', kp], ['Klasik − Klasik+Mesafe', km], ['Klasik+Mesafe − PFS', mp]];
-  $('stat-table').innerHTML = '<tr><th>KARŞILAŞTIRMA</th><th>ORT. A</th><th>ORT. B</th><th>FARK</th><th>%95 GA</th><th>t (sd)</th><th>p</th><th>p düz.</th><th>Wilcoxon p</th><th>dz</th></tr>' +
-    rows.map(([nm, s]) => `<tr><td>${nm}</td><td>${f1(s.mx)}</td><td>${f1(s.my)}</td><td>${f1(s.md)}</td><td>[${f1(s.ci[0])} ; ${f1(s.ci[1])}]</td><td>${f2(s.t)} (${s.df})</td><td>${fmtP(s.p)}</td><td>${fmtP(Math.min(1, s.p * 3))}</td><td>${fmtP(s.wp)}</td><td>${f2(s.dz)}</td></tr>`).join('');
+  // KPI
+  $('kpi-h1').innerHTML = f1(h1.s.md) + ' <small>km/h</small>'; $('kpi-h1-sub').textContent = `GA ${ci2(h1.s.ci)} · p düz. ${fmtP(h1.padj)}`;
+  $('kpi-h2').innerHTML = f1(h2.s.md) + ' <small>km/h</small>'; $('kpi-h2-sub').textContent = `GA ${ci2(h2.s.ci)} · p düz. ${fmtP(h2.padj)}`;
+  $('kpi-d').textContent = f2(h1.s.dz); $('kpi-d-sub').textContent = effWord(h1.s.dz);
+  $('kpi-h1').style.color = h1.sig && h1.s.md > 0 ? '#00ff88' : '#ffcc00'; $('kpi-h2').style.color = h2.sig && h2.s.md > 0 ? '#00ff88' : '#ffcc00';
 
-  // Grafik 1: yol × gösterge
-  const mw = g => ['kuru', 'islak', 'buzlu'].map(w => mean(validRows.map(r => parseFloat(r[w + '_' + g]))));
-  mkChart('weatherChart', { type: 'bar', data: { labels: ['Kuru', 'Islak', 'Buzlu'], datasets: [
-    { label: 'Klasik', data: mw('klasik'), backgroundColor: 'rgba(0,212,255,.75)', borderRadius: 4 },
-    { label: 'Klasik+Mesafe', data: mw('mesafe'), backgroundColor: 'rgba(255,204,0,.75)', borderRadius: 4 },
-    { label: 'PFS', data: mw('pfs'), backgroundColor: 'rgba(255,51,0,.75)', borderRadius: 4 }] },
+  // 2 · Profil
+  const prof = (key, label, order) => { const c = {}; AR.forEach(r => { const v = r[key]; if (v !== undefined && v !== '') c[v] = (c[v] || 0) + 1; }); const ks = (order || Object.keys(c).sort()).filter(k => c[k]); return [label, ks.map(k => `${esc(k)}: <b>${c[k]}</b> (${pct(c[k], n)})`).join(' · ')]; };
+  setTable('t-profile', ['DEĞİŞKEN', 'DAĞILIM (n, %)'], [prof('cinsiyet', 'Cinsiyet', ['Kadın', 'Erkek']), prof('yas_araligi', 'Yaş aralığı', ['18–25', '26–45', '46+']), prof('ehliyet', 'Ehliyet', ['Var', 'Yok']), prof('kaza', 'Trafik kazası geçmişi', ['Evet', 'Hayır']), prof('cihaz', 'Cihaz'), prof('girdi', 'Giriş yöntemi')]);
+  const kadin = AR.filter(r => r.cinsiyet === 'Kadın').length, pedal = AR.filter(r => String(r.girdi || '').includes('pedal')).length, mobil = AR.filter(r => r.cihaz === 'mobil').length;
+  $('i-profile').innerHTML = `Katılımcıların ${pct(kadin, n)}'i kadın, ${pct(mobil, n)}'i mobil cihazla katılmıştır; direksiyon seti pedalını kullanan ${pedal} kişidir. Örneklem gönüllü ve rastgele değildir; sonuçlar bu profille sınırlıdır.`;
+
+  // 3 · Betimsel
+  const descRows = GA.map(g => { const v = R[{ klasik: 'K', mesafe: 'M', pfs: 'P' }[g]], cn = AR.filter(r => WE.some(w => num(r, w + '_' + g) >= CONFIG.CEILING_ALL)).length;
+    return [G_NAME[g], `${f1(mean(v))} ± ${f1(sd(v))}`, `${f1(median(v))} [${f1(quantile(v, .25))} ; ${f1(quantile(v, .75))}]`, `${f1(Math.min(...v))} – ${f1(Math.max(...v))}`, ...WE.map(w => f1(mean(AR.map(r => num(r, w + '_' + g))))), `${cn} (${pct(cn, n)})`]; });
+  setTable('t-desc', ['GÖSTERGE', 'ORT. ± SS', 'MEDYAN [Ç1 ; Ç3]', 'MİN – MAKS', 'KURU', 'ISLAK', 'BUZLU', `≥ ${CONFIG.CEILING_ALL} KM/H OLAN KATILIMCI`], descRows);
+  mkChart('weatherChart', { type: 'bar', data: { labels: WE.map(w => W_NAME[w]), datasets: [
+    { label: 'Klasik', data: WE.map(w => mean(AR.map(r => num(r, w + '_klasik')))), backgroundColor: 'rgba(0,212,255,.75)', borderRadius: 4 },
+    { label: 'Klasik+Mesafe', data: WE.map(w => mean(AR.map(r => num(r, w + '_mesafe')))), backgroundColor: 'rgba(255,204,0,.75)', borderRadius: 4 },
+    { label: 'PFS', data: WE.map(w => mean(AR.map(r => num(r, w + '_pfs')))), backgroundColor: 'rgba(255,51,0,.75)', borderRadius: 4 }] },
     options: baseOpts({ plugins: { legend: { display: true } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'km/h' }, grid: { color: 'rgba(255,255,255,.07)' } }, x: { grid: { display: false } } } }) });
-  // Grafik 2: histogram
-  const diffs = K.map((k, i) => k - P[i]), lo = -40, step = 5, bins = 16, counts = new Array(bins).fill(0);
-  diffs.forEach(d => { let b = Math.floor((d - lo) / step); b = Math.max(0, Math.min(bins - 1, b)); counts[b]++; });
+  $('i-desc').innerHTML = `Ortalama seçilen hız Klasik'te ${f1(mean(R.K))}, Klasik+Mesafe'de ${f1(mean(R.M))}, PFS'de ${f1(mean(R.P))} km/h'dir. Dağılımlar çarpık olabileceği için medyan ve çeyrekler birlikte verilmiştir. Son sütun, o göstergede en az bir denemede üst sınıra yakın (≥ ${CONFIG.CEILING_ALL} km/h) hız seçen katılımcı sayısıdır; gösterge 144 km/h'de bittiği için bu kişilerin gerçek tercihi daha yüksek olabilir.`;
+
+  // 4 · Doğrulayıcı
+  const rm = R.rm, fr = R.fr, primOmni = R.allNormal ? 'RM-ANOVA' : 'Friedman';
+  setTable('t-omni', ['GENEL TEST (3 GÖSTERGE)', 'İSTATİSTİK', 'p', 'ETKİ', 'BİRİNCİL'], [
+    ['Tekrarlı ölçümler ANOVA (Greenhouse–Geisser)', `F(${f1(rm.d1 * rm.eps)} ; ${f1(rm.d2 * rm.eps)}) = ${f2(rm.F)} · ε = ${f2(rm.eps)}`, pc(rm.pGG), `ηp² = ${f2(rm.eta2)}`, primOmni === 'RM-ANOVA' ? '✔' : ''],
+    ['Friedman testi', `χ²(${fr.df}) = ${f2(fr.Q)}`, pc(fr.p), `Kendall W = ${f2(fr.W)}`, primOmni === 'Friedman' ? '✔' : '']]);
+  setTable('t-pair', ['KARŞILAŞTIRMA', 'HİPOTEZ', 'ORT. A', 'ORT. B', 'FARK (A−B)', '%95 GA', 'SHAPIRO p', 'BİRİNCİL TEST', 'p', 'p DÜZ.', 'dz', 'KARAR'],
+    R.pairs.map(p => [p.name, p.tag, f1(p.s.mx), f1(p.s.my), f1(p.s.md), ci2(p.s.ci), fmtP(p.s.swp), p.s.prim === 't' ? 'Eşli t' : 'Wilcoxon', pc(p.s.pPrim), pc(p.padj), f2(p.s.dz), p.hyp ? decide(p) : (p.sig ? 'Anlamlı fark var (betimsel)' : 'Anlamlı fark yok (betimsel)')]));
+  const dirW = p => p.s.md > 0 ? 'düşüktü' : 'yüksekti';
+  $('i-conf').innerHTML = `<b>H₁ (Klasik − PFS):</b> PFS'de seçilen ortalama hız Klasik göstergeden ${f1(Math.abs(h1.s.md))} km/h ${dirW(h1)} (%95 GA ${ci2(h1.s.ci)}; ${primTxt(h1.s)}; p düz. ${pEq(h1.padj)}; dz = ${f2(h1.s.dz)}, ${effWord(h1.s.dz)} etki). <b>${decide(h1)}.</b><br><b>H₂ (Klasik+Mesafe − PFS):</b> PFS'de seçilen ortalama hız tek renkli Klasik+Mesafe göstergesinden ${f1(Math.abs(h2.s.md))} km/h ${dirW(h2)} (%95 GA ${ci2(h2.s.ci)}; ${primTxt(h2.s)}; p düz. ${pEq(h2.padj)}; dz = ${f2(h2.s.dz)}, ${effWord(h2.s.dz)} etki). <b>${decide(h2)}.</b><br>Genel test: ${primOmni === 'RM-ANOVA' ? `F(${f1(rm.d1 * rm.eps)} ; ${f1(rm.d2 * rm.eps)}) = ${f2(rm.F)}, ${pTxt(rm.pGG)}` : `χ²(${fr.df}) = ${f2(fr.Q)}, ${pTxt(fr.p)}`}.`;
+
+  // 5 · Histogram
+  const lo = -40, step = 5, bins = 16, counts = new Array(bins).fill(0);
+  R.drop.forEach(d => { let b = Math.floor((d - lo) / step); b = Math.max(0, Math.min(bins - 1, b)); counts[b]++; });
   mkChart('histChart', { type: 'bar', data: { labels: counts.map((_, i) => `${lo + i * step}…${lo + (i + 1) * step}`), datasets: [{ data: counts, backgroundColor: counts.map((_, i) => lo + i * step >= 0 ? 'rgba(0,255,136,.7)' : 'rgba(255,51,0,.7)'), borderRadius: 3 }] },
     options: baseOpts({ plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'kişi' }, grid: { color: 'rgba(255,255,255,.07)' } }, x: { ticks: { maxRotation: 60, font: { size: 9 } }, grid: { display: false } } } }) });
-  renderGroupChart(); renderOrderChart();
+  const dec = R.drop.filter(d => d > 1).length, same = R.drop.filter(d => Math.abs(d) <= 1).length, inc = R.drop.filter(d => d < -1).length;
+  $('i-hist').innerHTML = `Katılımcıların ${pct(dec, n)}'i PFS'de Klasik göstergeden en az 1 km/h daha düşük hız seçmiş, ${pct(same, n)}'i yaklaşık aynı hızı (±1 km/h), ${pct(inc, n)}'i daha yüksek hızı seçmiştir. Medyan fark ${f1(median(R.drop))} km/h'dir.`;
 
-  // Otomatik özet
-  const dirTxt = kp.p < 0.05 ? (kp.md > 0 ? 'PFS göstergesinde klasik göstergeye göre <b>anlamlı biçimde daha düşük</b> hız seçilmiştir' : 'PFS göstergesinde klasik göstergeye göre <b>anlamlı biçimde daha yüksek</b> hız seçilmiştir')
-    : 'klasik ve PFS göstergeleri arasında seçilen hız bakımından <b>istatistiksel olarak anlamlı bir fark bulunamamıştır</b>';
-  $('auto-text').innerHTML = `Geçerli katılımcı sayısı N = ${n} (toplam kayıt: ${allRows.length}). Katılımcıların seçtiği ortalama hız klasik göstergede ${f1(kp.mx)} km/h (SS = ${f1(sd(K))}), klasik+mesafe göstergesinde ${f1(km.my)} km/h (SS = ${f1(sd(M))}), PFS göstergesinde ${f1(kp.my)} km/h (SS = ${f1(sd(P))}) olarak hesaplanmıştır. Eşli örneklem t-testine göre t(${kp.df}) = ${f2(kp.t)}, ${pTxt(kp.p)}, ortalama fark = ${f1(kp.md)} km/h (%95 GA [${f1(kp.ci[0])} ; ${f1(kp.ci[1])}]), dz = ${f2(kp.dz)}; Wilcoxon işaretli sıralar testi ${pTxt(kp.wp)}. Bu verilere göre ${dirTxt}.`;
-  $('data-tag').textContent = `Veri kaynağı: Google Sheets (anonim) | Son güncelleme: ${new Date().toLocaleString('tr-TR')} | Hesaplama: tarayıcı içi (eşli t, Wilcoxon) | Grafik: Chart.js`;
-}
-function groupMeans(key) {
-  const g = {}; validRows.forEach(r => { const k = r[key]; if (k === undefined || k === '') return; (g[k] = g[k] || []).push(gm(r, 'klasik') - gm(r, 'pfs')); });
-  return g;
+  // 6 · Keşifsel
+  const ex = exploratory(AR, R.drop);
+  setTable('t-expl', ['DEĞİŞKEN', 'GRUPLAR (n · ort. ± SS düşüş)', 'FARK (%95 GA)', 'SHAPIRO p', 'BİRİNCİL TEST', 'İSTATİSTİK', 'p', 'p DÜZ. (BH)', 'ETKİ'],
+    ex.map(o => o.ok ? [o.label, o.names.map((g, i) => `${esc(g)} (n=${o.gs[i].length}): ${f1(mean(o.gs[i]))} ± ${f1(sd(o.gs[i]))}`).join('<br>'), o.diff, fmtP(o.swp), o.prim, o.stat, pc(o.p), pc(o.padj), o.eff] : [o.label, o.names.map((g, i) => `${esc(g)} (n=${o.gs[i].length})`).join('<br>'), '—', '—', 'Grup çok küçük (n < 3)', '—', '—', '—', '—']));
+  renderGroupChart();
+  const sigEx = ex.filter(o => o.ok && o.padj < 0.05);
+  $('i-expl').innerHTML = sigEx.length
+    ? `Düzeltilmiş p değerine göre <b>${sigEx.map(o => o.label.toLowerCase()).join(', ')}</b> bakımından gruplar arasında hız düşüşü farkı bulunmuştur. Bu keşifsel bir bulgudur; neden-sonuç göstermez ve yeni bir örneklemde sınanmalıdır.`
+    : `Dört keşifsel karşılaştırmanın hiçbirinde düzeltilmiş p < 0,05 değildir; PFS'nin etkisinin bu özelliklere göre farklılaştığına dair kanıt bulunamamıştır. Grup büyüklükleri küçükse (özellikle kaza geçmişi) gücün düşük olabileceği unutulmamalıdır.`;
+
+  // 7 · Zemin
+  const Y9 = AR.map(r => GA.flatMap(g => WE.map(w => num(r, w + '_' + g)))), tw = rmTwoWay(Y9, 3, 3);
+  const eff = [['Gösterge', tw.A], ['Zemin', tw.B], ['Gösterge × Zemin', tw.AB]];
+  setTable('t-zemin', ['ETKEN', 'F (sd, GG düz.)', 'p (GG)', 'p (düzeltmesiz)', 'ηp²', 'ε'], eff.map(([nm, e]) => [nm, `F(${f1(e.d1 * e.eps)} ; ${f1(e.d2 * e.eps)}) = ${f2(e.F)}`, pc(e.pGG), fmtP(e.p), f2(e.eta2), f2(e.eps)]));
+  const Wv = WE.map(w => AR.map(r => wm(r, w))), zp = [[0, 1], [0, 2], [1, 2]].map(([a, b]) => { const s = pairedStats(Wv[a], Wv[b]), pr = isNaN(s.pPrim) ? s.p : s.pPrim; return { nm: `${W_NAME[WE[a]]} − ${W_NAME[WE[b]]}`, s, padj: Math.min(1, pr * 3) }; });
+  setTable('t-zpost', ['ZEMİN KARŞILAŞTIRMASI', 'ORT. A', 'ORT. B', 'FARK', '%95 GA', 'BİRİNCİL TEST', 'p', 'p DÜZ.', 'dz'], zp.map(z => [z.nm, f1(z.s.mx), f1(z.s.my), f1(z.s.md), ci2(z.s.ci), z.s.prim === 't' ? 'Eşli t' : 'Wilcoxon', pc(z.s.pPrim), pc(z.padj), f2(z.s.dz)]));
+  const zs = tw.B.pGG < 0.05, ia = tw.AB.pGG < 0.05;
+  $('i-zemin').innerHTML = `Zemin ana etkisi ${zs ? '<b>anlamlıdır</b>' : 'anlamlı değildir'} (F = ${f2(tw.B.F)}, ${pTxt(tw.B.pGG)}); zemin kayganlaştıkça seçilen hız ${mean(Wv[2]) < mean(Wv[0]) ? 'düşmüştür' : 'düşmemiştir'} (kuru ${f1(mean(Wv[0]))}, ıslak ${f1(mean(Wv[1]))}, buzlu ${f1(mean(Wv[2]))} km/h). Gösterge × zemin etkileşimi ${ia ? '<b>anlamlıdır</b>: gösterge etkisi zemine göre değişmektedir' : 'anlamlı değildir: gösterge etkisi zeminler arasında benzerdir'} (F = ${f2(tw.AB.F)}, ${pTxt(tw.AB.pGG)}).`;
+
+  // 8 · Sıra
+  renderOrder();
+
+  // 9 · Duyarlılık
+  const scen = [['Ana analiz (tüm ayıklanmış veri)', AR], [`Hiçbir denemede ≥ ${CONFIG.CEILING_ALL} km/h seçmeyenler`, AR.filter(r => ceilN(r) === 0)], ['Yalnız mobil cihaz kullananlar', AR.filter(r => r.cihaz === 'mobil')], ['Yalnız masaüstü cihaz kullananlar', AR.filter(r => r.cihaz === 'masaustu')]].filter(([, rs]) => rs.length >= 10);
+  const mainSig = [h1.sig && h1.s.md > 0, h2.sig && h2.s.md > 0];
+  const sensBody = scen.map(([nm, rs]) => { const a = rs === AR ? R : analyze(rs), [s1, s2] = a.pairs; const same = (s1.sig && s1.s.md > 0) === mainSig[0] && (s2.sig && s2.s.md > 0) === mainSig[1];
+    return [nm, rs.length, `${f1(s1.s.md)} ${ci2(s1.s.ci)}`, pc(s1.padj), `${f1(s2.s.md)} ${ci2(s2.s.ci)}`, pc(s2.padj), rs === AR ? '—' : (same ? 'Değişmedi' : '<b style="color:#ffcc00">Değişti</b>')]; });
+  setTable('t-sens', ['SENARYO', 'N', 'H₁ FARK [GA]', 'H₁ p DÜZ.', 'H₂ FARK [GA]', 'H₂ p DÜZ.', 'ANA SONUÇ'], sensBody);
+  const changed = sensBody.filter(r => String(r[6]).includes('Değişti')).length;
+  $('i-sens').innerHTML = changed ? `${changed} senaryoda H₁ veya H₂ için anlamlılık/yön değişmiştir; ana sonuçlar bu alt kümelere duyarlıdır ve raporda tartışılmalıdır.` : 'Hiçbir senaryoda H₁ ve H₂ sonucu (anlamlılık ve yön) değişmemiştir; ana sonuçlar bu alt kümelerden bağımsız görünmektedir.';
+
+  // Otomatik metin
+  const exTxt = sigEx.length ? `Keşifsel analizde ${sigEx.map(o => `${o.label.toLowerCase()} (${o.prim}, ${pTxt(o.p)}; BH düz. ${pEq(o.padj)})`).join(', ')} için gruplar arası fark gözlenmiştir; bu bulgular hipotez üretme amaçlıdır.` : 'Keşifsel analizde cinsiyet, ehliyet sahipliği, kaza geçmişi ve yaş aralığına göre PFS etkisinde düzeltilmiş anlamlı bir fark bulunmamıştır.';
+  $('auto-text').innerHTML = `Analize ${n} katılımcı girmiştir (tablodaki ${allRows.length} kayıttan ayıklanarak). Seçilen ortalama hız Klasik göstergede ${f1(mean(R.K))} km/h (SS = ${f1(sd(R.K))}), Klasik+Mesafe göstergesinde ${f1(mean(R.M))} km/h (SS = ${f1(sd(R.M))}), PFS göstergesinde ${f1(mean(R.P))} km/h (SS = ${f1(sd(R.P))}) olarak hesaplanmıştır. ${primOmni === 'RM-ANOVA' ? `Tekrarlı ölçümler ANOVA'ya göre göstergeler arasında F(${f1(rm.d1 * rm.eps)} ; ${f1(rm.d2 * rm.eps)}) = ${f2(rm.F)}, ${pTxt(rm.pGG)}` : `Friedman testine göre göstergeler arasında χ²(${fr.df}) = ${f2(fr.Q)}, ${pTxt(fr.p)}`} bulunmuştur. H₁ için ortalama fark ${f1(h1.s.md)} km/h (%95 GA ${ci2(h1.s.ci)}; ${primTxt(h1.s)}; p düz. ${pEq(h1.padj)}; dz = ${f2(h1.s.dz)}); H₂ için ${f1(h2.s.md)} km/h (%95 GA ${ci2(h2.s.ci)}; ${primTxt(h2.s)}; p düz. ${pEq(h2.padj)}; dz = ${f2(h2.s.dz)}). Bu verilere göre H₁ için ${h1.sig && h1.s.md > 0 ? '<b>H₀ reddedilmiştir</b>' : '<b>H₀ reddedilememiştir</b>'}, H₂ için ${h2.sig && h2.s.md > 0 ? '<b>H₀ reddedilmiştir</b>' : '<b>H₀ reddedilememiştir</b>'}. ${exTxt}`;
+  $('data-tag').textContent = `Veri kaynağı: Google Sheets (anonim) | Son güncelleme: ${new Date().toLocaleString('tr-TR')} | Hesaplama: tarayıcı içi | Grafik: Chart.js` + (CONFIG.ANALYSIS_END ? ` | Veri kapanışı: ${CONFIG.ANALYSIS_END}` : '');
 }
 function renderGroupChart() {
-  if (validRows.length < 3) return; const key = $('group-select').value, g = groupMeans(key), labs = Object.keys(g).sort();
+  if (!RES || AR.length < 10) return; const key = $('group-select').value, g = groupsBy(AR, RES.drop, key), labs = Object.keys(g).sort();
   mkChart('groupChart', { type: 'bar', data: { labels: labs.map(l => `${l} (n=${g[l].length})`), datasets: [{ data: labs.map(l => mean(g[l])), backgroundColor: 'rgba(0,212,255,.75)', borderRadius: 4 }] },
     options: baseOpts({ plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Klasik − PFS (km/h)' }, grid: { color: 'rgba(255,255,255,.07)' } }, x: { grid: { display: false } } } }) });
 }
-function renderOrderChart() {
-  const g = {}; validRows.forEach(r => { const o = r.olcek_sirasi; if (!o) return; const first = String(o).split('>')[0]; const nm = first === 'klasik' ? 'Klasik önce' : first === 'mesafe' ? 'Mesafe önce' : 'PFS önce'; (g[nm] = g[nm] || []).push(gm(r, 'klasik') - gm(r, 'pfs')); });
-  const labs = Object.keys(g).sort();
-  mkChart('orderChart', { type: 'bar', data: { labels: labs.map(l => `${l} (n=${g[l].length})`), datasets: [{ data: labs.map(l => mean(g[l])), backgroundColor: 'rgba(255,204,0,.75)', borderRadius: 4 }] },
+function renderOrder() {
+  const nm = { klasik: 'Klasik önce', mesafe: 'Klasik+Mesafe önce', pfs: 'PFS önce' }, g = {};
+  AR.forEach((r, i) => { const o = r.olcek_sirasi; if (!o) return; const first = nm[String(o).split('>')[0]]; if (first) (g[first] = g[first] || []).push(RES.drop[i]); });
+  const labs = Object.keys(g).sort(), gs = labs.map(l => g[l]);
+  const ok = gs.length >= 2 && gs.every(a => a.length >= 3), t = ok ? multiGroup(gs) : null;
+  setTable('t-order', ['İLK GÖSTERGE', 'n', 'ORT. DÜŞÜŞ ± SS (KLASİK − PFS)'], labs.map((l, i) => [l, gs[i].length, `${f1(mean(gs[i]))} ± ${f1(sd(gs[i]))}`]).concat(ok ? [[`<b>Test:</b> ${t.prim}`, '', `${t.stat} · ${pTxt(t.p)} · ${t.effName} = ${f2(t.eff)}`]] : []));
+  mkChart('orderChart', { type: 'bar', data: { labels: labs.map((l, i) => `${l} (n=${gs[i].length})`), datasets: [{ data: gs.map(mean), backgroundColor: 'rgba(255,204,0,.75)', borderRadius: 4 }] },
     options: baseOpts({ plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Klasik − PFS (km/h)' }, grid: { color: 'rgba(255,255,255,.07)' } }, x: { grid: { display: false } } } }) });
+  $('i-order').innerHTML = !ok ? 'Sıra gruplarında yeterli veri yok.' : t.p < 0.05 ? `Gösterge sunum sırasına göre hız düşüşü anlamlı biçimde farklıdır (${t.stat}, ${pTxt(t.p)}); sıra etkisi olabilir ve yorumlarda dikkate alınmalıdır.` : `İlk görülen göstergeye göre hız düşüşü anlamlı biçimde farklı değildir (${t.stat}, ${pTxt(t.p)}); rastgele sıralama sıra etkisini dengelemiş görünmektedir.`;
 }
-$('btn-csv').onclick = () => {
-  if (!allRows.length) return; const cols = Object.keys(allRows[0]);
-  const csv = [cols.join(',')].concat(allRows.map(r => cols.map(c => JSON.stringify(r[c] === undefined ? '' : r[c])).join(','))).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'pfs_anonim_veri.csv'; a.click();
-};
+function downloadCsv(rows, name) {
+  if (!rows.length) return; const cols = Object.keys(rows[0]);
+  const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => JSON.stringify(r[c] === undefined ? '' : r[c])).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click();
+}
+$('btn-csv').onclick = () => downloadCsv(allRows, 'pfs_anonim_veri.csv');
+$('btn-csv2').onclick = () => downloadCsv(AR, 'pfs_analize_giren_veri.csv');
 
 // Dışarıdan test için
-window.__PFS = { pairedStats, wilcoxon, tTwoP, tCrit, getDist, advanceSpeed, T, startTrial, levels, renderAnalysisWith: rows => { allRows = rows; validRows = rows.filter(isValid); renderAnalysis(); } };
+window.__PFS = { pairedStats, wilcoxon, tTwoP, tCrit, getDist, advanceSpeed, T, startTrial, levels, prepare, analyze, shapiroWilk, runWith: rows => { allRows = rows; runAnalysis(); } };
 </script>
 </body>
 </html>
